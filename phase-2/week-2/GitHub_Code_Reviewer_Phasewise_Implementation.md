@@ -44,7 +44,7 @@ The header identifies the published production webhook, and user-facing connecti
 
 **Status: Complete; live workflow execution confirmed**
 
-Created `app.js`, configured with the user-provided test URL:
+Created `app.js`, configured with the published production webhook:
 
 `http://localhost:5678/webhook/github-code-reviewer`
 
@@ -76,8 +76,10 @@ The user confirmed the live review worked. The latest n8n screenshot shows the w
 - The corrected validator was applied to the live workflow. The latest n8n screenshot shows green success indicators for the Webhook, validator, HTTP Request, LLM, Respond to Webhook, and email nodes.
 - The user confirmed the workflow was published and the review worked. No further live request was sent by the assistant.
 
-## Remaining submission items and prerequisites
+## GitHub submission
 
-- The live workflow is published. The corrected JSON export remains available as the single-chain deliverable.
-- Save the provided published-workflow and real-result screenshots into the assignment folder if required for submission.
-- Add the GitHub repository link and demo video if required. The current assignment folder is not a Git repository, and no demo video was provided.
+- Uploaded nine files to [`phase-2/week-2`](https://github.com/Zahra05S/genai-assignments/tree/main/phase-2/week-2) on `main` in commit `5c7c8763ddc2804af78c9f5e63d8c1c85ea6778e`.
+- The public workflow JSON copies omit credential references and replace the personal email with `YOUR_EMAIL@example.com`. Select valid credentials and configure the email before importing for execution.
+- Excluded `Git hub code reviewer Agent.docx` because its embedded workflow screenshots expose a personal email address. The temporary Word lock file was also excluded.
+- The uploaded waiting and simulated-result screenshots are earlier snapshots; the simulated result is clearly labeled. Capture a current branded UI screenshot and a real-result screenshot if required for final submission.
+- No demo video was provided.
