@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fa">
+    <meta
+      name="description"
+      content="Review public Java source files with KIWI GitHub Code Reviewer."
+    >
+    <title>KIWI GitHub | Code Reviewer</title>
+    <link rel="stylesheet" href="styles.css?v=kiwi-floral-bright">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="KIWI GitHub Code Reviewer home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-label="Kiwi fruit">
+            <circle cx="24" cy="24" r="20" fill="#527b35" stroke="#365c29" stroke-width="1.5" />
+            <circle cx="24" cy="24" r="16.5" fill="#dce9ad" />
+            <circle cx="24" cy="24" r="10.5" fill="#f3edc9" />
+            <g fill="#4a432d">
+              <ellipse cx="24" cy="10.7" rx="1.15" ry="2.15" />
+              <ellipse cx="33.4" cy="14.6" rx="1.15" ry="2.15" transform="rotate(42 33.4 14.6)" />
+              <ellipse cx="37.3" cy="24" rx="1.15" ry="2.15" transform="rotate(90 37.3 24)" />
+              <ellipse cx="33.4" cy="33.4" rx="1.15" ry="2.15" transform="rotate(138 33.4 33.4)" />
+              <ellipse cx="24" cy="37.3" rx="1.15" ry="2.15" />
+              <ellipse cx="14.6" cy="33.4" rx="1.15" ry="2.15" transform="rotate(42 14.6 33.4)" />
+              <ellipse cx="10.7" cy="24" rx="1.15" ry="2.15" transform="rotate(90 10.7 24)" />
+              <ellipse cx="14.6" cy="14.6" rx="1.15" ry="2.15" transform="rotate(138 14.6 14.6)" />
+            </g>
+            <circle cx="24" cy="24" r="2" fill="#d2a84e" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">KIWI GitHub</span>
+          <span class="brand__product">Code Reviewer Agent</span>
+        </span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Main navigation">
+        <a class="topbar__link topbar__link--active" href="#workspace">Workspace</a>
+        <a class="topbar__link" href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="connection-badge" aria-label="Published production webhook endpoint configured">
+        <span class="connection-badge__dot" aria-hidden="true"></span>
+        <span class="connection-badge__wide">Production webhook</span>
+        <span class="connection-badge__compact">Webhook set</span>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__spark" aria-hidden="true">✦</span> AI-ASSISTED CODE QUALITY</p>
+          <h1 id="page-title">Grow code quality<br><span>with every review.</span></h1>
+          <p class="hero__description">
+            Get a structured review of a public Java source file, with clear scores and practical suggestions.
+          </p>
+        </div>
+        <div class="hero__note" aria-label="Review scope">
+          <span class="hero__note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.75h9l5 5v9.5A1.75 1.75 0 0 1 17.25 21h-12A1.75 1.75 0 0 1 3.5 19.25v-12A2.5 2.5 0 0 1 6 4.75Z" />
+              <path d="M14 5v5h5M7.5 14h9M7.5 17h6" />
+            </svg>
+          </span>
+          <span><strong>Focused review</strong><small>Public Java source files</small></span>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace" aria-label="Code review workspace">
+        <article class="card review-form-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">01 / SOURCE</p>
+              <h2>Choose a Java file</h2>
+            </div>
+            <span class="scope-pill"><span aria-hidden="true">.java</span> only</span>
+          </div>
+          <p class="card-description">
+            Paste a direct URL to a publicly accessible Java file on GitHub.
+          </p>
+
+          <form id="review-form" class="review-form" novalidate>
+            <label for="source-url">Raw GitHub file URL <span aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <svg class="input-wrap__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10.5 13.5a4.25 4.25 0 0 0 6.01 0l2.25-2.25a4.25 4.25 0 0 0-6.01-6.01L11.5 6.5" />
+                <path d="M13.5 10.5a4.25 4.25 0 0 0-6.01 0l-2.25 2.25a4.25 4.25 0 0 0 6.01 6.01l1.25-1.25" />
+              </svg>
+              <input
+                id="source-url"
+                name="sourceUrl"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                placeholder="https://raw.githubusercontent.com/owner/repo/main/File.java"
+                aria-describedby="source-hint source-error"
+                required
+              >
+            </div>
+            <p id="source-hint" class="field-hint">
+              The link should start with <code>raw.githubusercontent.com</code> and point to a <code>.java</code> file.
+            </p>
+            <p id="source-error" class="field-message field-message--error" role="alert" hidden>
+              Enter a valid public raw GitHub URL for a Java file.
+            </p>
+
+            <button id="submit-button" class="primary-button" type="submit">
+              <span id="submit-label">Review source</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.25 10h11.5M10 4.25 15.75 10 10 15.75" />
+              </svg>
+            </button>
+            <p class="privacy-note">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.75 13 3.5v3.75c0 3.1-2.1 5.85-5 7-2.9-1.15-5-3.9-5-7V3.5l5-1.75Z" />
+                <path d="m5.9 7.9 1.35 1.35 2.85-3.1" />
+              </svg>
+              Only public raw GitHub Java file URLs are supported by this workflow.
+            </p>
+          </form>
+        </article>
+
+        <aside id="how-it-works" class="card process-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">02 / PROCESS</p>
+              <h2>What happens next</h2>
+            </div>
+            <span class="process-card__spark" aria-hidden="true">✳</span>
+          </div>
+          <ol class="process-list">
+            <li>
+              <span class="process-list__number">1</span>
+              <span><strong>Fetch the source</strong><small>The workflow reads the linked public Java file.</small></span>
+            </li>
+            <li>
+              <span class="process-list__number">2</span>
+              <span><strong>Review quality</strong><small>AI evaluates readability, efficiency, and maintainability.</small></span>
+            </li>
+            <li>
+              <span class="process-list__number">3</span>
+              <span><strong>Get recommendations</strong><small>See a structured review with scores and next steps.</small></span>
+            </li>
+          </ol>
+          <div class="review-criteria">
+            <span>Review criteria</span>
+            <div class="criteria-tags">
+              <span>Readability</span>
+              <span>Efficiency</span>
+              <span>Error handling</span>
+              <span>Maintainability</span>
+              <span>Best practices</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="review-result" class="card result-card" aria-labelledby="result-title">
+        <div class="result-card__header">
+          <div>
+            <p class="section-kicker">03 / REVIEW</p>
+            <h2 id="result-title">Review result</h2>
+          </div>
+          <span id="result-status" class="result-status">
+            <span class="result-status__dot" aria-hidden="true"></span>
+              <span id="result-status-label">Waiting</span>
+          </span>
+        </div>
+
+        <div id="waiting-state" class="empty-state" role="status" aria-live="polite">
+          <span class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M16 17.5 9.5 24l6.5 6.5M32 17.5l6.5 6.5-6.5 6.5M27.5 13l-7 22" />
+              <circle cx="24" cy="24" r="21.25" />
+            </svg>
+          </span>
+          <h3>Waiting for review</h3>
+          <p>Your code review will appear here after you submit a source URL.</p>
+        </div>
+
+        <div id="loading-state" class="feedback feedback--loading" role="status" aria-live="polite" hidden>
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span><strong>Review in progress</strong><small>Fetching and evaluating the Java source…</small></span>
+        </div>
+        <div id="success-state" class="feedback feedback--success" role="status" aria-live="polite" hidden>
+          <span class="feedback__icon" aria-hidden="true">✓</span>
+          <span><strong>Review complete</strong><small>Your results are ready below.</small></span>
+        </div>
+        <div id="error-state" class="feedback feedback--error" role="alert" hidden>
+          <span class="feedback__icon" aria-hidden="true">!</span>
+          <span><strong>We couldn’t complete the review</strong><small id="error-detail">Check the source URL or try again shortly.</small></span>
+        </div>
+
+        <div id="review-output" class="review-output" aria-live="polite" hidden></div>
+      </section>
+
+      <p class="disclaimer">
+        AI-generated feedback is a starting point. Review suggestions carefully before applying them.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <span>KIWI GitHub</span>
+      <span>Thoughtful AI-assisted code reviews</span>
+    </footer>
+  </body>
+</html>
